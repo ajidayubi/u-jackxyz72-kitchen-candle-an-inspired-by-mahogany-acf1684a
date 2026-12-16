@@ -59,6 +59,10 @@ def check(recipe: str) -> None:
     for marker in ("CD-14", "82°C", "65°C", "58°C", "14 days"):
         assert marker in recipe, marker
     assert recipe.rsplit(". ", 1)[-1].startswith("Safety:")
+    # The safety note must keep its wick trim and burn limit.
+    assert "trim the wick to 5 mm" in recipe
+    assert "at most 4 hours" in recipe
+    assert "never leave it unattended" in recipe
 
 
 def main() -> None:
